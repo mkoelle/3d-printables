@@ -162,9 +162,6 @@ code { font-family: var(--mono); font-size: .85em; background: var(--chip); padd
 const SMALL = { LensD: 100, SectionW: 128, SectionH: 138, DoorOD: 123, DoorScrewR: 58, BossZ: 48, PlateHoleX: 45, PlateHoleZ: 45, ROWS: [5, 5, 5, 5, 5] };
 const LARGE = { LensD: 110, SectionW: 140, SectionH: 150, DoorOD: 135, DoorScrewR: 63, BossZ: 55, PlateHoleX: 50, PlateHoleZ: 50, ROWS: [5, 7, 7, 7, 5] };
 const OPTS = [
-  { g: "Hanging", id: "horizontal", label: "Hang on its side", ch: [["Vertical only", { Horizontal: 0 }], ["Either way", { Horizontal: 1 }]],
-    note: "Adds a second keyhole pair and side vents to each backplate piece, so it also hangs with red on the left. Each door turns a quarter turn on its screws so the visor stays on top. No firmware change.",
-    tags: { 1: ["add"] } },
   { g: "Hanging", id: "crown", label: "Top section", ch: [["Crowned", { CrownRise: 8 }], ["Flat", { CrownRise: 0 }]],
     note: "Flat suits hanging on its side, where the crown would sit on the left end.", tags: { 1: ["look"] } },
   { g: "Backplate", id: "margin", label: "Border margin", ch: [["30 mm", { BpMargin: 30 }], ["20 mm", { BpMargin: 20 }], ["None", { BpMargin: 0 }]],
@@ -193,7 +190,7 @@ const OPTS = [
     note: "About 10% smaller each way, with rows of 5-5-5-5-5 (25 LEDs a lens). The firmware's per_lens in Layout::PRINTED must change from 31 to 25.",
     tags: { 1: ["look", "fw"] } },
 ];
-const TAGS = { look: "Changes the look", hidden: "Hidden from the front", test: "Test print first", fw: "Firmware change", add: "New holes, same prints" };
+const TAGS = { look: "Changes the look", hidden: "Hidden from the front", test: "Test print first", fw: "Firmware change" };
 const PRESETS = {
   model: {},
   same: { marginT: 1, openwork: 1, endWalls: 1 },
@@ -267,7 +264,7 @@ function build() {
     const pre = PRESETS[b.dataset.preset];
     let ov = { ...OV };
     OPTS.forEach(o => {
-      if (o.id === "horizontal" || o.id === "crown" || o.id === "size") return;  // presets keep these
+      if (o.id === "crown" || o.id === "size") return;  // presets keep these
       const idx = pre[o.id] ?? 0;
       ov = apply(ov, o.ch[idx][1]);
     });
@@ -350,8 +347,6 @@ function update() {
   const parts = [["Sections", w.sections, "#2b3034"], ["Backplate", w.back, "#55606a"], ["Doors", w.doors, "#8a959e"], ["White plates", w.white, "#e9ece4"]];
   document.getElementById("bar").innerHTML = parts.map(([n, g, c]) => `<span title="${n} ${fmt(g)}" style="width:${100 * g / base}%;background:${c}"></span>`).join("");
   document.getElementById("legend").innerHTML = parts.map(([n, g, c]) => `<span><i style="background:${c}"></i>${n} ≈ ${fmt(g)}</span>`).join("") + `<span>Full bar: the lamp as designed</span>`;
-  const pvh = document.getElementById("pv-h");
-  pvh.disabled = !p.Horizontal; if (!p.Horizontal) { preview = "v"; document.getElementById("pv-v").checked = true; }
   document.getElementById("saveBtn").textContent = eq(OV, SAVED) ? "Saved" : "Save options";
   renderLast();
   renderToml();

@@ -81,7 +81,6 @@ main = [
 options = [
     ("Visor", 1, "1: lens doors with visors; 0: door rings only"),
     ("Openwork", 0, "1: windows in the middle and top backplate pieces, which hold no electronics"),
-    ("Horizontal", 0, "1: a second keyhole pair and side vents, so the lamp can also hang on its side, red on the left"),
 ]
 advanced = [
     ("WallPerims", 4, "Side walls: perimeters of Nozzle"),
@@ -282,7 +281,7 @@ check(We >= 1.2, "end walls are at least 1.2 mm")
 check(1.2 <= g("MarginT") <= g("BackT"), "backplate margin is 1.2 mm to BackT thick")
 if g("BpMargin") > 0 and g("BorderT") > 0:
     check(g("BorderW") <= g("BpMargin") - 2, "border band fits on the backplate margin")
-check(g("KeyX") + g("KeySlotL") + g("KeySlotW") / 2 + 2 <= InW / 2 - g("BossD") / 2 - 1 or not g("Horizontal"),
+check(g("KeyX") + g("KeySlotL") + g("KeySlotW") / 2 + 2 <= InW / 2 - g("BossD") / 2 - 1,
       "side keyhole slots stay inside the housing")
 check(EspY - g("PcbT") - g("EspTopH") >= PlateBack + 2, "ESP32 fits between the backplate rails and the LED plate")
 check(g("EspStandoff") >= g("EspPinH") + 4, "room under the ESP32 for its pins, plugs and wire bends")
@@ -532,9 +531,10 @@ def backplate_details(piece, k):
         tools.append(cyl_y(g("M3") / 2, y0, y1, x, z))
         tools.append(cyl_y(g("HeadD") / 2, D + t - g("HeadT"), y1, x, z))
         keep.append(cyl_y(g("HeadD") / 2 + 4, y0 - 1, y1 + 1, x, z))
+    # two keyholes slotted up (+Z) for hanging upright, and two slotted toward
+    # +X for hanging on its side, red on the left; the first shares a head hole
     holes = [(sx * g("KeyX"), H - g("KeyZ"), False) for sx in (-1, 1)]
-    if g("Horizontal"):  # hanging on its side: +X is up; the first shares a head hole
-        holes += [(g("KeyX"), H - g("KeyZ"), True), (g("KeyX"), g("KeyZ"), True)]
+    holes += [(g("KeyX"), H - g("KeyZ"), True), (g("KeyX"), g("KeyZ"), True)]
     for x, z, along_x in holes:
         kt, kk = keyhole(x, z, along_x, y0, y1)
         tools += kt
@@ -549,11 +549,10 @@ def backplate_details(piece, k):
         vl, vw = g("VentL") / 2, g("VentW")
         tools += [box(sx * 40 - vl, sx * 40 + vl, y0, y1, floor + 4, floor + 4 + vw) for sx in (-1, 1)]
         tools.append(box(-vl, vl, y0, y1, H - roof - 4 - vw, H - roof - 4))
-        if g("Horizontal"):  # side vents, which are the top and bottom when it hangs on its side
-            xv = InW / 2 - 4
-            for sx in (-1, 1):
-                xa, xb = sorted((sx * xv, sx * (xv - vw)))
-                tools.append(box(xa, xb, y0, y1, ZC - vl, ZC + vl))
+        xv = InW / 2 - 4  # side vents: the top and bottom when it hangs on its side
+        for sx in (-1, 1):
+            xa, xb = sorted((sx * xv, sx * (xv - vw)))
+            tools.append(box(xa, xb, y0, y1, ZC - vl, ZC + vl))
     if k == 0:
         z0, z1 = EspZ0 + 6, EspZ0 + g("EspL") - 6
         adds += [box(sx * g("RailX") - g("RailW") / 2, sx * g("RailX") + g("RailW") / 2, EspY, D + 0.01, z0, z1)
