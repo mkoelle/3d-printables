@@ -8,13 +8,14 @@ that runs a project's build inside FreeCAD.
 | Project | Description | Status |
 |---------|-------------|--------|
 | [tophat](tophat/) | Parametric top hat with a hidden cage for storage and IoT devices | Test prints (seam key and crown joint done; cage lip next, then the full hat) |
+| [stoplight-lamp](stoplight-lamp/) | RGB traffic signal wall lamp: three stacked sections, lens doors, visors and a backplate, with a local options planner; the optional second stoplight for lab-rusty-chip | Modelled and exported; lens, diffuser and joint coupons next |
 
 ## Getting started
 
 ### Just printing
 
 Every project's print-ready, bed-oriented STLs are committed in `<project>/stl/`
-(tophat: `stl/parts/` for the hat, `stl/tests/` for test prints).
+(`stl/parts/` for the project itself, `stl/tests/` for test prints).
 Slice them in PLA; you don't need FreeCAD. Each project's `README.md` lists
 the parts, and `TESTING.md` lists the test prints to make first.
 
@@ -37,7 +38,7 @@ Setup, once:
    Then trust its mise config files:
    ```sh
    git clone https://github.com/mkoelle/printables
-   cd printables && mise trust mise.toml && mise trust tophat/mise.toml
+   cd printables && mise trust mise.toml && mise trust tophat/mise.toml && mise trust stoplight-lamp/mise.toml
    ```
 2. Install the FreeCAD MCP addon
    ([neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp)) by

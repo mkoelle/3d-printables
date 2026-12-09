@@ -1,0 +1,24 @@
+# Stoplight lamp build steps. Each runs one script in models/ inside the open
+# FreeCAD (via ../tools/fc.py) and is skipped when its outputs are newer than
+# its sources. Force one step alone: `mise run -f --skip-deps export`.
+
+[tasks.lamp]
+description = "StoplightLamp model from the parameter lists in models/lamp.py"
+sources = ["models/lamp.py", "lib/common.py", "options.toml"]
+outputs = ["build/StoplightLamp.FCStd", "build/weights.json"]
+run = "python3 ../tools/fc.py models/lamp.py"
+
+[tasks.export]
+description = "Lamp STLs and the lens coupons"
+depends = ["lamp"]
+sources = ["models/export.py", "lib/common.py", "build/StoplightLamp.FCStd"]
+outputs = ["stl/parts/lamp_section_mid_yellow.stl", "stl/tests/lamp_lens_coupons.stl"]
+run = "python3 ../tools/fc.py models/export.py"
+
+[tasks.build]
+description = "Build the whole lamp, skipping steps whose inputs did not change"
+depends = ["export"]
+
+[tasks.planner]
+description = "Local page to pick options, save options.toml and build (127.0.0.1 only)"
+run = "python3 planner/server.py"

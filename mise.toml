@@ -7,7 +7,7 @@ jobs = 1
 
 [tasks.build]
 description = "Build every project, skipping steps whose inputs did not change"
-run = "mise run -C tophat build"
+run = ["mise run -C tophat build", "mise run -C stoplight-lamp build"]
 
 [tasks.status]
 description = "Check that FreeCAD's RPC server is reachable"

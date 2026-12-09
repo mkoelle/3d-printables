@@ -1,0 +1,3 @@
+# Stoplight lamp options: overrides for the parameter defaults in
+# models/lamp.py (any name there, and ROWS). `mise run planner` writes this
+# file; you can also edit it by hand. Empty means the lamp as designed.
