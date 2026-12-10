@@ -1,0 +1,3 @@
+# Laser camera mount options: overrides for the parameter defaults in
+# models/mount.py (any name there). Empty means the mount as designed.
+# Put measured camera sizes here (CamW = 98.0, ...) or in mount.py itself.

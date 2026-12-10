@@ -9,6 +9,7 @@ that runs a project's build inside FreeCAD.
 |---------|-------------|--------|
 | [tophat](tophat/) | Parametric top hat with a hidden cage for storage and IoT devices | Test prints (seam key and crown joint done; cage lip next, then the full hat) |
 | [stoplight-lamp](stoplight-lamp/) | RGB traffic signal wall lamp: three stacked sections, lens doors, visors and a backplate, with a local options planner; the optional second stoplight for lab-rusty-chip | Modelled and exported; lens, diffuser and joint coupons next |
+| [laser-camera-mount](laser-camera-mount/) | Fixed mast for the laser's overview webcam, screwed to the base board behind the Ortur LM2 S2 | Modelled with estimated camera sizes; measure the camera, then the joint coupon and head |
 
 ## Getting started
 
@@ -38,7 +39,7 @@ Setup, once:
    Then trust its mise config files:
    ```sh
    git clone https://github.com/mkoelle/printables
-   cd printables && mise trust mise.toml && mise trust tophat/mise.toml && mise trust stoplight-lamp/mise.toml
+   cd printables && mise trust mise.toml && mise trust tophat/mise.toml && mise trust stoplight-lamp/mise.toml && mise trust laser-camera-mount/mise.toml
    ```
 2. Install the FreeCAD MCP addon
    ([neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp)) by

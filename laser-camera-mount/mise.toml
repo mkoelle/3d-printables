@@ -1,0 +1,20 @@
+# Laser camera mount build steps. Each runs one script in models/ inside the
+# open FreeCAD (via ../tools/fc.py) and is skipped when its outputs are newer
+# than its sources. Force one step alone: `mise run -f --skip-deps export`.
+
+[tasks.mount]
+description = "LaserCameraMount model from the parameter lists in models/mount.py"
+sources = ["models/mount.py", "lib/common.py", "options.toml"]
+outputs = ["build/LaserCameraMount.FCStd", "build/weights.json"]
+run = "python3 ../tools/fc.py models/mount.py"
+
+[tasks.export]
+description = "Mount STLs and the joint coupon"
+depends = ["mount"]
+sources = ["models/export.py", "lib/common.py", "build/LaserCameraMount.FCStd"]
+outputs = ["stl/parts/cammount_head.stl", "stl/tests/cammount_joint_coupon.stl"]
+run = "python3 ../tools/fc.py models/export.py"
+
+[tasks.build]
+description = "Build the whole mount, skipping steps whose inputs did not change"
+depends = ["export"]
